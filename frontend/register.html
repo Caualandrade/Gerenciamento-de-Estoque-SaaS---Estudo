@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro - InventoryPro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .login-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 2rem 3rem;
+            width: 100%;
+            max-width: 450px;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+        .login-logo {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+        .login-logo i { color: var(--accent); }
+        .login-logo span { color: var(--accent); }
+        
+        .success-message {
+            background: rgba(34, 197, 94, 0.2);
+            color: var(--success);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            display: none;
+            text-align: left;
+        }
+        
+        .login-link {
+            margin-top: 1.5rem;
+            display: block;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            text-decoration: none;
+        }
+        .login-link:hover { color: var(--accent); }
+    </style>
+</head>
+<body>
+    <div class="background-globes">
+        <div class="globe globe-1"></div>
+        <div class="globe globe-2"></div>
+    </div>
+
+    <div class="login-card">
+        <div class="login-logo">
+            <i class="fa-solid fa-cube"></i>
+            Inventory<span class="highlight">Pro</span>
+            <div style="font-size: 1rem; color: var(--text-secondary); margin-top: 0.5rem; font-weight: 400;">Registro de Empresa</div>
+        </div>
+        
+        <div id="successMsg" class="success-message">
+            <i class="fa-solid fa-check-circle"></i> Solicitação enviada! Aguarde o e-mail de confirmação da nossa equipe de suporte.
+        </div>
+
+        <form id="registerForm">
+            <div class="form-group">
+                <label for="companyName" style="text-align: left">Nome da Empresa</label>
+                <input type="text" id="companyName" required placeholder="Ex: Tech Solutions Ltda">
+            </div>
+
+            <div class="form-group">
+                <label for="email" style="text-align: left">Email do Administrador</label>
+                <input type="email" id="email" required placeholder="admin@empresa.com">
+            </div>
+            
+            <div class="form-group">
+                <label for="password" style="text-align: left">Senha</label>
+                <input type="password" id="password" required placeholder="••••••••">
+            </div>
+
+            <button type="submit" class="btn-submit">
+                Solicitar Acesso <i class="fa-solid fa-paper-plane"></i>
+            </button>
+        </form>
+
+        <a href="login.html" class="login-link">Já tem uma conta? Faça login</a>
+    </div>
+
+    <script>
+        const API_URL = 'http://127.0.0.1:8000/register';
+        const registerForm = document.getElementById('registerForm');
+        const successMsg = document.getElementById('successMsg');
+
+        registerForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const data = {
+                company_name: document.getElementById('companyName').value,
+                email: document.getElementById('email').value,
+                password: document.getElementById('password').value
+            };
+
+            try {
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                if (response.ok) {
+                    registerForm.style.display = 'none';
+                    successMsg.style.display = 'block';
+                } else {
+                    const error = await response.json();
+                    alert(error.detail || 'Erro ao registrar');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Erro ao conectar com o servidor.');
+            }
+        });
+    </script>
+</body>
+</html>

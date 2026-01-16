@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gerenciador de Itens Premium</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="background-globes">
+      <div class="globe globe-1"></div>
+      <div class="globe globe-2"></div>
+      <div class="globe globe-3"></div>
+    </div>
+
+    <div class="app-container">
+      <header>
+            <div class="logo">
+                <i class="fa-solid fa-cube"></i>
+                <h1>Inventory<span class="highlight">Pro</span></h1>
+            </div>
+            <div style="flex: 1"></div>
+            
+            <a href="users.html" class="btn-secondary" style="margin-right: 1rem; color: var(--text-primary); text-decoration: none; padding: 0.5rem 1rem; border: 1px solid var(--text-secondary); border-radius: 8px;">
+                <i class="fa-solid fa-users"></i> Gerenciar Usuários
+            </a>
+
+            <button id="logoutBtn" style="background: transparent; border: 1px solid var(--text-secondary); color: var(--text-secondary); padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer;">
+                <i class="fa-solid fa-right-from-bracket"></i> Sair
+            </button>
+            <div class="search-bar">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="searchInput" placeholder="Buscar itens..." />
+        </div>
+        <button id="newItemBtn" class="btn-primary">
+          <i class="fa-solid fa-plus"></i> Novo Item
+        </button>
+      </header>
+
+      <main>
+        <div id="itemsGrid" class="items-grid">
+          <!-- Items will be injected here via JS -->
+        </div>
+        <div id="loading" class="loading hidden">
+          <div class="spinner"></div>
+        </div>
+        <div id="emptyState" class="empty-state hidden">
+          <i class="fa-solid fa-box-open"></i>
+          <p>Nenhum item encontrado.</p>
+        </div>
+      </main>
+    </div>
+
+    <!-- Modal Form -->
+    <div id="itemModal" class="modal-overlay">
+      <div class="modal">
+        <div class="modal-header">
+          <h2 id="modalTitle">Novo Item</h2>
+          <button id="closeModalBtn" class="close-btn">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <form id="itemForm">
+            <input type="hidden" id="itemId" />
+
+            <div class="form-group">
+              <label for="title">Título</label>
+              <input
+                type="text"
+                id="title"
+                required
+                placeholder="Ex: Notebook Gamer"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="description">Descrição</label>
+              <textarea
+                id="description"
+                rows="3"
+                placeholder="Detalhes do item..."
+              ></textarea>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="price">Preço (R$)</label>
+                <input
+                  type="text"
+                  id="price"
+                  required
+                  placeholder="0.00"
+                />
+              </div>
+              <div class="form-group">
+                <label for="stock">Estoque</label>
+                <input type="number" id="stock" required placeholder="0" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="validity">Validade</label>
+                <input type="date" id="validity" required />
+              </div>
+              <div class="form-group toggle-group">
+                <label for="status">Ativo</label>
+                <label class="switch">
+                  <input type="checkbox" id="status" checked />
+                  <span class="slider round"></span>
+                </label>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-submit">Salvar Item</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

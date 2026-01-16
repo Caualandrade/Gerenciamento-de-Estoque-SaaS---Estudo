@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usuários - InventoryPro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-globes">
+        <div class="globe globe-1"></div>
+        <div class="globe globe-2"></div>
+        <div class="globe globe-3"></div>
+    </div>
+
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-cube"></i>
+                <h1>Inventory<span class="highlight">Pro</span></h1>
+            </div>
+            <div style="flex: 1"></div>
+            
+            <a href="index.html" class="btn-secondary" style="margin-right: 1rem; color: var(--text-primary); text-decoration: none;">
+                <i class="fa-solid fa-arrow-left"></i> Voltar
+            </a>
+
+            <button id="logoutBtn" style="background: transparent; border: 1px solid var(--text-secondary); color: var(--text-secondary); padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer;">
+                <i class="fa-solid fa-right-from-bracket"></i> Sair
+            </button>
+            <div class="search-bar" style="max-width:300px; margin-left: 1rem;">
+                <i class="fa-solid fa-user"></i>
+                <div id="userInfo" style="font-size: 0.9rem;">Carregando...</div>
+            </div>
+        </header>
+
+        <main>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <h2>Gerenciar Usuários</h2>
+                <button id="newUserBtn" class="btn-primary">
+                    <i class="fa-solid fa-user-plus"></i> Novo Usuário
+                </button>
+            </div>
+
+            <div id="usersGrid" class="items-grid">
+                <!-- Users will be injected here via JS -->
+            </div>
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+            </div>
+            <div id="emptyState" class="empty-state hidden">
+                <i class="fa-solid fa-users-slash"></i>
+                <p>Nenhum usuário encontrado além de você.</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Form -->
+    <div id="userModal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modalTitle">Novo Usuário</h2>
+                <button id="closeModalBtn" class="close-btn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="userForm">
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" required placeholder="usuario@empresa.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Senha</label>
+                        <input type="password" id="password" required placeholder="******">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="role">Função</label>
+                        <select id="role" style="width: 100%; background: rgba(0,0,0,0.2); border: 1px solid var(--card-border); padding: 0.75rem; border-radius: 8px; color: white; outline: none;">
+                            <option value="USER">Usuário (Apenas ver/editar estoque)</option>
+                            <option value="ADMIN">Administrador (Gerenciar usuários)</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Criar Usuário</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="users.js"></script>
+</body>
+</html>
